@@ -1,15 +1,13 @@
-#!/usr/bin/env python3
-"""The Funniest One-Line Excuse Your Wi-Fi Gave: writes /output/entry.txt."""
-from pathlib import Path
+"""The Funniest One-Line Excuse Your Wi-Fi Gave: writes the line to /output/entry.txt."""
+import pathlib
 
-LINE = "Connection dropped: 34 devices on this router, and the fridge has been streaming since Tuesday."
-
-
-def main() -> None:
-    out = Path("/output")
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "entry.txt").write_text(LINE, encoding="utf-8")
+TEXT = "Connection dropped: 34 devices on this router, and the fridge has been streaming since Tuesday."
 
 
-if __name__ == "__main__":
-    main()
+def write_entry() -> None:
+    target = pathlib.Path("/output")
+    target.mkdir(exist_ok=True, parents=True)
+    (target / "entry.txt").write_text(TEXT, encoding="utf-8")
+
+
+write_entry()
